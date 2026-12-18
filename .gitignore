@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build output
+/build/
+/dist/
+/src/build/
+/src/dist/
+/src/*.spec
+
+# Runtime data (portable: lives beside the exe / src/app.py)
+/data/
+/Screenshots/
+/src/data/
+/src/Screenshots/
+/src/截图/
+/src/剪贴板归档/
+/src/大文本/
+/src/剪贴板图片/
+*.log
+!docs/**/*.log
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store
