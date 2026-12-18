@@ -10,6 +10,9 @@ jobs:
   windows:
     runs-on: windows-latest
     timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
 
@@ -38,5 +41,5 @@ jobs:
       - name: Built-in selftest (9 checks)
         run: |
           python src/app.py --selftest
-          Get-Content src/data/selftest.log
+          Get-Content -Encoding utf8 src/data/selftest.log
           if (Select-String -Path src/data/selftest.log -Pattern "FAIL|ERROR" -Quiet) { exit 1 }

@@ -8,6 +8,11 @@
 """
 import os
 import sys
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 import tkinter as tk
 
 HERE = os.path.dirname(os.path.abspath(__file__))

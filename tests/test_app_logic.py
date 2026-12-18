@@ -3,6 +3,11 @@
 import os
 import shutil
 import sys
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 import tempfile
 import tkinter as tk
 
@@ -11,8 +16,9 @@ sys.path.insert(0, os.path.join(HERE, "..", "src"))
 sys.path.insert(0, HERE)                 # dev_quiet.py
 
 import dev_quiet           # noqa: E402
-import app as A            # noqa: E402
 import winapi              # noqa: E402
+winapi.system_langid = lambda: 0x0804   # 固定简体中文界面，断言与 CI 机器系统语言无关
+import app as A            # noqa: E402
 from store import Store    # noqa: E402
 
 ok, fail = 0, 0
